@@ -49,18 +49,22 @@ export default function ContactoFooter() {
           <div className="h-24 flex items-center justify-center">
             {contactMethod === "whatsapp" ? (
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col sm:flex-row gap-4">
-                <a href="https://wa.me/258860717318" target="_blank" rel="noreferrer" className="text-xl font-bold text-emerald-400 hover:text-emerald-300 transition-colors">
-                  +258 860 717 318
+                <a href="https://wa.me/258840345326" target="_blank" rel="noreferrer" className="text-4xl font-bold text-emerald-400 hover:text-emerald-300 transition-colors">
+                  +258 840345326
                 </a>
-                <span className="hidden sm:block text-slate-600">|</span>
+                {/* <span className="hidden sm:block text-slate-600">|</span>
                 <a href="https://wa.me/258841008432" target="_blank" rel="noreferrer" className="text-xl font-bold text-emerald-400 hover:text-emerald-300 transition-colors">
                   +258 841 008 432
-                </a>
+                </a> */}
               </motion.div>
             ) : (
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-                <a href="tel:+258852896649" className="text-2xl md:text-3xl font-bold text-sky-400 hover:text-sky-300 transition-colors tracking-widest">
-                  +258 852 896 649
+                <a href="tel:+258876406605" className="text-2xl md:text-3xl font-bold text-sky-400 hover:text-sky-300 transition-colors tracking-widest">
+                  +258 876 406 605
+                </a>
+                <hr />
+                <a href="tel:+258835148910" className="text-2xl md:text-3xl font-bold text-sky-400 hover:text-sky-300 transition-colors tracking-widest">
+                  +258 835 148 910
                 </a>
               </motion.div>
             )}
