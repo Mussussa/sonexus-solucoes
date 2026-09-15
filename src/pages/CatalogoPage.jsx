@@ -3,11 +3,13 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import ContactoFooter from "../components/ContactoFooter";
 
-// Apenas os imports que estão a ser efetivamente usados no catálogo
+// Importar imagens e vídeos da pasta assets
 import projeto_10 from '../assets/projeto-10.jpeg';
 import projeto_11 from '../assets/projeto-11.jpeg';
 import projeto_14 from '../assets/projeto-14.jpeg';
 import projeto_16 from '../assets/projeto-16.jpeg';
+import videoSonexus from '../assets/vode_site_sonexus.mp4';
+import videoGresdec from '../assets/video_site_gresdec.mp4';
 
 export default function CatalogoPage() {
   // Faz com que a página abra no topo sempre que entramos nela
@@ -17,28 +19,46 @@ export default function CatalogoPage() {
 
   const todosProjetos = [
     { 
+      id: 1, 
+      titulo: "Plataforma SoNexus Soluções", 
+      desc: "Website oficial da agência desenvolvido com React, Tailwind CSS e Framer Motion.", 
+      tipo: "video",
+      src: videoSonexus 
+    },
+    { 
+      id: 2, 
+      titulo: "Portal GREJUDEC – Cursos Profissionais", 
+      desc: "Plataforma web institucional e catálogo de cursos profissionalizantes em Moçambique.", 
+      tipo: "video",
+      src: videoGresdec 
+    },
+    { 
       id: 10, 
       titulo: "Cursos Profissionais 2026-2027 – GREJUDEC", 
-      desc: "Cartaz de divulgação para catálogo de cursos técnico-profissionais e de operador de máquinas pesadas. Vagas limitadas.", 
-      img: projeto_10 
+      desc: "Cartaz de divulgação para catálogo de cursos técnico-profissionais e de operador de máquinas pesadas.", 
+      tipo: "imagem",
+      src: projeto_10 
     },
     { 
       id: 11, 
       titulo: "Curso Técnico de Confeitaria – GREJUDEC", 
-      desc: "Cartaz usado para marketing no catálogo de cursos, detalhando o programa de confeitaria, custos, duração e requisitos.", 
-      img: projeto_11 
+      desc: "Cartaz usado para marketing no catálogo de cursos, detalhando o programa de confeitaria, custos e requisitos.", 
+      tipo: "imagem",
+      src: projeto_11 
     },
     { 
       id: 14, 
       titulo: "Soluções em Marketing Digital e Negócios", 
-      desc: "Cartaz de portfólio com serviços de marketing digital, gestão de redes sociais, design e desenvolvimento web para catálogo.", 
-      img: projeto_14 
+      desc: "Cartaz de portfólio com serviços de marketing digital, gestão de redes sociais e desenvolvimento web.", 
+      tipo: "imagem",
+      src: projeto_14 
     },
     { 
       id: 16, 
       titulo: "Soluções em Marketing Digital e Negócios", 
-      desc: "Cartaz de portfólio com serviços de marketing digital, gestão de redes sociais, design e desenvolvimento web para catálogo.", 
-      img: projeto_16 
+      desc: "Cartaz de portfólio com serviços de marketing digital e estratégias de conversão.", 
+      tipo: "imagem",
+      src: projeto_16 
     },
   ];
 
@@ -76,17 +96,34 @@ export default function CatalogoPage() {
             <motion.div 
               key={projeto.id}
               initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: index * 0.1 }}
-              className="bg-slate-900 rounded-xl overflow-hidden border border-slate-800 hover:border-sky-500/50 transition-all duration-300 group"
+              className="bg-slate-900 rounded-xl overflow-hidden border border-slate-800 hover:border-sky-500/50 transition-all duration-300 group flex flex-col"
             >
-              <div className="aspect-[4/3] overflow-hidden">
-                <img 
-                  src={projeto.img} alt={projeto.titulo} 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
+              <div className="aspect-[4/3] overflow-hidden bg-black flex items-center justify-center">
+                {projeto.tipo === "video" ? (
+                  <video 
+                    src={projeto.src} 
+                    autoPlay 
+                    loop 
+                    muted 
+                    playsInline 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                ) : (
+                  <img 
+                    src={projeto.src} 
+                    alt={projeto.titulo} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                )}
               </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-white mb-2">{projeto.titulo}</h3>
-                <p className="text-sky-400 text-sm">{projeto.desc}</p>
+              <div className="p-6 flex flex-col flex-grow justify-between">
+                <div>
+                  <h3 className="text-xl font-bold text-white mb-2">{projeto.titulo}</h3>
+                  <p className="text-slate-400 text-sm mb-4">{projeto.desc}</p>
+                </div>
+                <span className="text-sky-400 text-xs font-semibold tracking-wider uppercase">
+                  {projeto.tipo === "video" ? "📹 Demonstração em Vídeo" : "🖼️ Design / Cartaz"}
+                </span>
               </div>
             </motion.div>
           ))}
